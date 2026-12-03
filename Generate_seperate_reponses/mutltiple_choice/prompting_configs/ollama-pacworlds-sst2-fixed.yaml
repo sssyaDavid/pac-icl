@@ -1,0 +1,19 @@
+task: sst-2
+processor_kwargs:
+  mode: labeled-gpt3
+shots: [4]
+seed: 42
+strategy: pac-worlds
+basedir: ./outputs
+model: ollama
+model_name: llama3.1:8b
+model_kwargs: {}
+output_dir: ./outputs/ollama-pacworlds-sst2-fixed
+
+# Combinatorial-worlds PAC
+ensemble: 10              # K teachers; worlds = all C(10,5) = 252 halves
+layout: fixed             # fixed: K fixed shares | fresh: new block of K*shot examples per query
+demo_selection: balanced  # balanced | random (only used by layout=fixed)
+mia_targets: [0.51, 0.55, 0.60]
+n_sessions: 20
+reuse_votes: true         # votes are cached in <output_dir>/4-shot/votes.npz

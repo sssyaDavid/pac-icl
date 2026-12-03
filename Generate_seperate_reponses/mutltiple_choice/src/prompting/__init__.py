@@ -22,6 +22,7 @@ from prompting.strategies import (
     RandomClassBalancedStrategy,
     RandomStrategy,
     PATEStrategy,
+    PACWorldsStrategy,
 )
 
 PROCESSORS = {
@@ -40,5 +41,6 @@ STRATEGIES = {
     "oracle": OracleStrategy,
     "global-entropy-ordering": GlobalEntropyOrderingStrategy,
     "pate": PATEStrategy,
+    "pac-worlds": PACWorldsStrategy,
 }
 MODELS = {"gpt2": GPT2Wrapper, "gpt3": GPT3Wrapper, "ollama": OllamaWrapper}
